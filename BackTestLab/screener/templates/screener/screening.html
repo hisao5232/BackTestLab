@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>株式スクリーニング</title>
+</head>
+<body>
+    <h1>株式スクリーニング</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">実行</button>
+    </form>
+
+    {% if result %}
+        <h2>結果</h2>
+        <table border="1">
+            <tr>
+                <th>ティッカー</th>
+                <th>株価</th>
+            </tr>
+            {% for stock in result %}
+            <tr>
+                <td>{{ stock.ticker }}</td>
+                <td>{{ stock.price }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% elif result is not None %}
+        <p>条件に合う銘柄はありませんでした。</p>
+    {% endif %}
+</body>
+</html>
